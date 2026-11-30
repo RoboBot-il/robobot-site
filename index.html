@@ -10,6 +10,8 @@
 <meta property="og:locale" content="he_IL">
 <meta property="og:image" content="https://robobot-il.com/logo.png">
 <title>RoboBot · אוטומציה לעסקים</title>
+<link rel="stylesheet" href="a11y.css">
+<script src="a11y.js" defer></script>
 <meta name="description" content="RoboBot בונה בוטים שעושים את העבודה הידנית והחוזרת בעסק, ישירות במערכות שכבר יש לכם. פיתוח על UiPath, חיבור למערכות ותחזוקה שוטפת.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -65,7 +67,7 @@ a { color: inherit; }
 .wrap { max-width: 1160px; margin: 0 auto; padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); }
 @media (min-width: 720px) { .wrap { padding-left: max(32px, env(safe-area-inset-left, 0px)); padding-right: max(32px, env(safe-area-inset-right, 0px)); } }
 
-.eyebrow { font: 700 14px var(--sans); letter-spacing: .04em; color: var(--brass); display: flex; align-items: center; gap: 10px; }
+.eyebrow { font: 700 14px var(--sans); letter-spacing: .04em; color: var(--brass-deep); display: flex; align-items: center; gap: 10px; }
 .eyebrow::before { content: ""; width: 22px; height: 2px; background: currentColor; border-radius: 2px; }
 .btn { display: inline-flex; align-items: center; gap: 10px; font: 700 16.5px/1 var(--sans); padding: 15px 24px; border-radius: 999px; text-decoration: none; border: 1px solid transparent; cursor: pointer; transition: transform .15s ease, background .15s ease; }
 .btn:hover { transform: translateY(-1px); }
@@ -85,7 +87,15 @@ a { color: inherit; }
 .nav a { color: var(--rail-mute); text-decoration: none; font-weight: 600; font-size: 16px; }
 .nav a:hover { color: var(--rail-ink); }
 .top .btn { padding: 11px 20px; font-size: 15.5px; }
-@media (max-width: 860px) { .nav { display: none; } }
+.menu-btn { display: none; background: none; border: 1px solid rgba(255,255,255,.22); color: var(--rail-ink); border-radius: 10px; width: 44px; height: 44px; place-items: center; cursor: pointer; }
+.menu-btn svg { width: 22px; height: 22px; }
+.head-end { display: flex; align-items: center; gap: 10px; }
+@media (max-width: 860px) {
+  .menu-btn { display: grid; }
+  .nav { display: none; position: absolute; top: 68px; left: 0; right: 0; flex-direction: column; gap: 0; background: var(--rail); border-bottom: 1px solid var(--rail-line); padding: 8px max(16px, env(safe-area-inset-right, 0px)) 16px max(16px, env(safe-area-inset-left, 0px)); }
+  .nav.open { display: flex; }
+  .nav a { padding: 14px 4px; font-size: 18px; border-top: 1px solid var(--rail-line); }
+}
 
 /* ---------- Hero ---------- */
 .hero { background: var(--rail); color: var(--rail-ink); position: relative; overflow: hidden; }
@@ -124,7 +134,8 @@ a { color: inherit; }
 .run-foot div:first-child { border-inline-start: 0; }
 .run-foot b { display: block; font: 600 20px var(--display); color: var(--rail-ink); font-variant-numeric: tabular-nums; }
 .run-foot span { font-size: 13.5px; color: var(--rail-mute); }
-.run-note { padding: 0 18px 14px; font-size: 12.5px; color: var(--rail-mute); opacity: .75; }
+.run-note { padding: 0 18px 14px; font-size: 13px; color: var(--rail-mute); }
+.hero .eyebrow, .contact .eyebrow { color: var(--brass-bright); }
 @media (max-width: 460px) { .steps li { grid-template-columns: 22px 1fr; } .steps time, .steps em { display: none; } }
 
 /* ---------- Results band ---------- */
@@ -149,7 +160,6 @@ section.block + section.block { padding-top: 0; }
 .traits { display: grid; grid-template-columns: repeat(4, 1fr); border-top: 1px solid var(--line); }
 .trait { padding-block: 28px 8px; padding-inline: 0 28px; min-width: 0; }
 .trait + .trait { padding-inline-start: 28px; border-inline-start: 1px solid var(--line); }
-.trait .k { font: 700 13.5px var(--sans); color: var(--brass); }
 .trait h3 { font-size: 21px; font-weight: 600; }
 .trait p { color: var(--ink-2); margin-top: 8px; font-size: 16.5px; }
 @media (max-width: 860px) { .traits { grid-template-columns: 1fr 1fr; } .trait:nth-child(3) { padding-inline-start: 0; border-inline-start: 0; } .trait { padding-bottom: 24px; } }
@@ -230,6 +240,8 @@ textarea { min-height: 120px; resize: vertical; }
 input:focus, textarea:focus { outline: none; border-color: var(--brass-bright); box-shadow: 0 0 0 3px rgba(220,177,106,.18); }
 form .btn { justify-self: start; }
 .sent { grid-column: 1 / -1; font-size: 16px; color: var(--ok-bright); }
+.req-note { grid-column: 1 / -1; font-size: 14px; color: var(--rail-mute); margin-top: -4px; }
+input[aria-invalid="true"], textarea[aria-invalid="true"] { border-color: #FF8A7A; }
 @media (max-width: 860px) { .contact .wrap { grid-template-columns: 1fr; gap: 44px; padding-block: 72px; } }
 @media (max-width: 520px) { form { grid-template-columns: 1fr; padding: 22px; } .detail { grid-template-columns: 1fr auto; } .detail > span:first-child { grid-column: 1 / -1; } }
 
@@ -240,20 +252,25 @@ footer a:hover { color: var(--rail-ink); }
 </style>
 </head>
 <body>
+<a class="skip" href="#main">דילוג לתוכן הראשי</a>
 <header class="top">
   <div class="wrap">
     <a class="brand" href="#top" aria-label="RoboBot, לראש העמוד"><img src="logo.png" alt="RoboBot" width="838" height="223"></a>
-    <nav class="nav" aria-label="ניווט ראשי">
+    <nav class="nav" id="site-nav" aria-label="ניווט ראשי">
       <a href="#rpa">מה זה RPA</a>
       <a href="#services">שירותים</a>
       <a href="#approach">איך אנחנו עובדים</a>
       <a href="#about">אודות</a>
     </nav>
-    <a class="btn btn-brass" href="#contact">צרו קשר</a>
+    <div class="head-end">
+      <a class="btn btn-brass" href="#contact">צרו קשר</a>
+      <button class="menu-btn" type="button" aria-label="פתיחת תפריט" aria-expanded="false" aria-controls="site-nav"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true" focusable="false"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
+    </div>
   </div>
 </header>
 
-<main id="top">
+<main id="main" tabindex="-1">
+<span id="top"></span>
   <section class="hero">
     <div class="wrap">
       <div>
@@ -275,11 +292,11 @@ footer a:hover { color: var(--rail-ink); }
           <div class="run-tag">רץ עכשיו</div>
         </div>
         <ol class="steps">
-          <li><time>06:00:02</time><span class="chk"><svg viewBox="0 0 12 12" fill="none" stroke="#5FBF93" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M2.5 6.2l2.3 2.3 4.7-5"/></svg></span>קליטת חשבוניות חדשות מהמייל<em>38 קבצים</em></li>
-          <li><time>06:00:41</time><span class="chk"><svg viewBox="0 0 12 12" fill="none" stroke="#5FBF93" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M2.5 6.2l2.3 2.3 4.7-5"/></svg></span>שליפת ספק, סכום ומע״מ<em>38 / 38</em></li>
-          <li><time>06:02:15</time><span class="chk"><svg viewBox="0 0 12 12" fill="none" stroke="#5FBF93" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M2.5 6.2l2.3 2.3 4.7-5"/></svg></span>התאמה להזמנות רכש<em>36 הותאמו</em></li>
-          <li><time>06:03:52</time><span class="chk"><svg viewBox="0 0 12 12" fill="none" stroke="#5FBF93" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M2.5 6.2l2.3 2.3 4.7-5"/></svg></span>2 חריגות הועברו לכספים<em>לבדיקה</em></li>
-          <li><time>06:04:10</time><span class="chk"><svg viewBox="0 0 12 12" fill="none" stroke="#5FBF93" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M2.5 6.2l2.3 2.3 4.7-5"/></svg></span>רישום בהנהלת החשבונות<em>36 נרשמו</em></li>
+          <li><time>06:00:02</time><span class="chk"><svg aria-hidden="true" focusable="false" viewBox="0 0 12 12" fill="none" stroke="#5FBF93" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M2.5 6.2l2.3 2.3 4.7-5"/></svg></span>קליטת חשבוניות חדשות מהמייל<em>38 קבצים</em></li>
+          <li><time>06:00:41</time><span class="chk"><svg aria-hidden="true" focusable="false" viewBox="0 0 12 12" fill="none" stroke="#5FBF93" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M2.5 6.2l2.3 2.3 4.7-5"/></svg></span>שליפת ספק, סכום ומע״מ<em>38 / 38</em></li>
+          <li><time>06:02:15</time><span class="chk"><svg aria-hidden="true" focusable="false" viewBox="0 0 12 12" fill="none" stroke="#5FBF93" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M2.5 6.2l2.3 2.3 4.7-5"/></svg></span>התאמה להזמנות רכש<em>36 הותאמו</em></li>
+          <li><time>06:03:52</time><span class="chk"><svg aria-hidden="true" focusable="false" viewBox="0 0 12 12" fill="none" stroke="#5FBF93" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M2.5 6.2l2.3 2.3 4.7-5"/></svg></span>2 חריגות הועברו לכספים<em>לבדיקה</em></li>
+          <li><time>06:04:10</time><span class="chk"><svg aria-hidden="true" focusable="false" viewBox="0 0 12 12" fill="none" stroke="#5FBF93" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M2.5 6.2l2.3 2.3 4.7-5"/></svg></span>רישום בהנהלת החשבונות<em>36 נרשמו</em></li>
           <li class="now"><time>06:05:31</time><span class="chk"></span>שליחת סיכום יומי לצוות<em>בביצוע</em></li>
         </ol>
         <div class="run-foot">
@@ -333,22 +350,22 @@ footer a:hover { color: var(--rail-ink); }
       </div>
       <div class="services">
         <article class="svc">
-          <div class="ico"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="6.5"/><path d="M20 20l-4.2-4.2M8.5 11h5M11 8.5v5"/></svg></div>
+          <div class="ico"><svg aria-hidden="true" focusable="false" viewBox="0 0 24 24"><circle cx="11" cy="11" r="6.5"/><path d="M20 20l-4.2-4.2M8.5 11h5M11 8.5v5"/></svg></div>
           <div><h3>ניתוח ושיפור תהליכים</h3><p>יושבים איתכם, מבינים איך העבודה נעשית היום ומזהים מה כדאי להעביר לבוט.</p>
             <ul><li>מיפוי התהליך</li><li>מה שווה להעביר לבוט</li><li>תכנון הבוט</li></ul></div>
         </article>
         <article class="svc">
-          <div class="ico"><svg viewBox="0 0 24 24"><path d="M8 8l-4 4 4 4M16 8l4 4-4 4M13.5 5l-3 14"/></svg></div>
+          <div class="ico"><svg aria-hidden="true" focusable="false" viewBox="0 0 24 24"><path d="M8 8l-4 4 4 4M16 8l4 4-4 4M13.5 5l-3 14"/></svg></div>
           <div><h3>פיתוח בוטים בהתאמה אישית</h3><p>בונים בוט לפי הצרכים שלכם, שמשתלב בעבודה של הצוות בלי לשבש אותה.</p>
             <ul><li>בוטים שרצים לבד</li><li>בוטים שעובדים לצד העובד</li><li>טיפול במקרים חריגים</li></ul></div>
         </article>
         <article class="svc">
-          <div class="ico"><svg viewBox="0 0 24 24"><path d="M14 6.5h3.5A2.5 2.5 0 0120 9v8.5a2.5 2.5 0 01-2.5 2.5H9a2.5 2.5 0 01-2.5-2.5V14"/><path d="M10 4H4v6M4 4l9 9"/></svg></div>
+          <div class="ico"><svg aria-hidden="true" focusable="false" viewBox="0 0 24 24"><path d="M14 6.5h3.5A2.5 2.5 0 0120 9v8.5a2.5 2.5 0 01-2.5 2.5H9a2.5 2.5 0 01-2.5-2.5V14"/><path d="M10 4H4v6M4 4l9 9"/></svg></div>
           <div><h3>חיבור למערכות קיימות</h3><p>מחברים את הבוט למערכות שלכם, כך שהמידע עובר ביניהן בלי שמישהו יעתיק אותו ידנית.</p>
             <ul><li>ERP ו־CRM</li><li>מייל ואקסל</li><li>אתרים ופורטלים</li></ul></div>
         </article>
         <article class="svc">
-          <div class="ico"><svg viewBox="0 0 24 24"><path d="M12 3l7 3v5.5c0 4.3-3 7.9-7 9.5-4-1.6-7-5.2-7-9.5V6l7-3z"/><path d="M9 12l2 2 4-4"/></svg></div>
+          <div class="ico"><svg aria-hidden="true" focusable="false" viewBox="0 0 24 24"><path d="M12 3l7 3v5.5c0 4.3-3 7.9-7 9.5-4-1.6-7-5.2-7-9.5V6l7-3z"/><path d="M9 12l2 2 4-4"/></svg></div>
           <div><h3>תחזוקה ותמיכה</h3><p>עוקבים אחרי הבוטים ומעדכנים אותם כשמשהו משתנה במערכות, כדי שימשיכו לעבוד בלי תקלות.</p>
             <ul><li>מעקב שוטף</li><li>עדכונים</li><li>שיפורים</li></ul></div>
         </article>
@@ -428,13 +445,14 @@ footer a:hover { color: var(--rail-ink); }
           <div class="detail"><span>משרד</span><b>גני טל 2, נתיבות</b><span></span></div>
         </div>
       </div>
-      <form id="contact-form" novalidate>
+      <form id="contact-form" novalidate aria-label="טופס יצירת קשר">
+        <p class="req-note">שדות המסומנים ב־* הם שדות חובה.</p>
         <label>שם פרטי<input id="f-first" name="first" autocomplete="given-name"></label>
         <label>שם משפחה<input id="f-last" name="last" autocomplete="family-name"></label>
-        <label class="full">מייל <i>*</i><input id="f-email" name="email" type="email" required autocomplete="email"></label>
-        <label class="full">מה גוזל לצוות שלכם הכי הרבה זמן? <i>*</i><textarea id="f-msg" name="message" required placeholder="לדוגמה: כל בוקר מעתיקים הזמנות מהפורטל לפריוריטי…"></textarea></label>
+        <label class="full">מייל <i aria-hidden="true">*</i><input id="f-email" aria-describedby="sent" name="email" type="email" required autocomplete="email"></label>
+        <label class="full">מה גוזל לצוות שלכם הכי הרבה זמן? <i aria-hidden="true">*</i><textarea id="f-msg" aria-describedby="sent" name="message" required placeholder="לדוגמה: כל בוקר מעתיקים הזמנות מהפורטל לפריוריטי…"></textarea></label>
         <button class="btn btn-brass" type="submit">שליחה</button>
-        <p class="sent" id="sent" hidden></p>
+        <p class="sent" id="sent" role="status" aria-live="polite" hidden></p>
       </form>
     </div>
   </section>
@@ -443,7 +461,7 @@ footer a:hover { color: var(--rail-ink); }
 <footer>
   <div class="wrap">
     <span style="display:flex;align-items:center;gap:12px"><img class="foot-logo" src="logo.png" alt="RoboBot" width="838" height="223">© 2026 · פתרונות RPA</span>
-    <span><a href="#services">שירותים</a> · <a href="#about">אודות</a> · <a href="#contact">צור קשר</a></span>
+    <span><a href="#services">שירותים</a> · <a href="#about">אודות</a> · <a href="#contact">צור קשר</a> · <a href="accessibility.html">הצהרת נגישות</a></span>
   </div>
 </footer>
 
@@ -456,10 +474,14 @@ function select(b) {
   const r = document.createRange(); r.selectNodeContents(b.previousElementSibling);
   const s = getSelection(); s.removeAllRanges(); s.addRange(r);
 }
+const menuBtn = document.querySelector('.menu-btn'), nav = document.getElementById('site-nav');
+menuBtn.addEventListener('click', () => { const o = nav.classList.toggle('open'); menuBtn.setAttribute('aria-expanded', o); menuBtn.setAttribute('aria-label', o ? 'סגירת תפריט' : 'פתיחת תפריט'); });
+nav.addEventListener('click', e => { if (e.target.closest('a')) { nav.classList.remove('open'); menuBtn.setAttribute('aria-expanded', 'false'); menuBtn.setAttribute('aria-label', 'פתיחת תפריט'); } });
 document.getElementById('contact-form').addEventListener('submit', e => {
   e.preventDefault();
   const f = e.target, out = document.getElementById('sent');
-  const warn = (msg, el) => { out.style.color = 'var(--brass-bright)'; out.textContent = msg; out.hidden = false; el.focus(); };
+  f.email.removeAttribute('aria-invalid'); f.message.removeAttribute('aria-invalid');
+  const warn = (msg, el) => { out.style.color = 'var(--brass-bright)'; out.textContent = msg; out.hidden = false; el.setAttribute('aria-invalid', 'true'); el.focus(); };
   if (!/^\S+@\S+\.\S+$/.test(f.email.value.trim())) return warn('נא להזין כתובת מייל תקינה כדי שנוכל לחזור אליכם.', f.email);
   if (!f.message.value.trim()) return warn('ספרו לנו בכמה מילים על התהליך.', f.message);
   const name = (f.first.value + ' ' + f.last.value).trim();
