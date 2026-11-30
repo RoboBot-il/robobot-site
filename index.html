@@ -1,0 +1,476 @@
+<!doctype html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#182029">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 32 32%27%3E%3Crect width=%2732%27 height=%2732%27 rx=%278%27 fill=%27%23DCB16A%27/%3E%3Cg fill=%27none%27 stroke=%27%231B140A%27 stroke-width=%272.4%27 stroke-linecap=%27round%27%3E%3Crect x=%277%27 y=%2711%27 width=%2718%27 height=%2713%27 rx=%273.5%27/%3E%3Cpath d=%27M16 6v5M13 17h.01M19 17h.01M13 21h6%27/%3E%3C/g%3E%3C/svg%3E">
+<meta property="og:title" content="RoboBot · רובוטי תוכנה לעסקים">
+<meta property="og:description" content="פתרונות RPA על UiPath: ניתוח תהליכים, פיתוח בוטים, אינטגרציה ותחזוקה.">
+<meta property="og:locale" content="he_IL">
+<title>RoboBot · אוטומציה ו־RPA לעסקים</title>
+<meta name="description" content="RoboBot בונה רובוטי תוכנה על UiPath שמורידים מהצוות שלכם את העבודה הדיגיטלית החוזרת: ניתוח תהליכים, פיתוח RPA, אינטגרציה ותחזוקה שוטפת.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Rubik:wght@400;500;600;700&family=Assistant:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap">
+<style>
+/* Layout: dark "control room" hero with a live bot-run log, then calm paper sections; brass carries every accent. Palette shared with Ogdan. RTL. */
+:root {
+  --rail:      #182029;
+  --rail-2:    #222C37;
+  --rail-ink:  #E9ECF0;
+  --rail-mute: #A9B3BE;
+  --rail-line: rgba(255,255,255,.09);
+  --paper:     #F2F3F6;
+  --surface:   #FFFFFF;
+  --sunk:      #ECEEF2;
+  --ink:       #21262E;
+  --ink-2:     #59626D;
+  --line:      #E4E7EC;
+  --brass:     #A67C3D;
+  --brass-deep:#86622A;
+  --brass-bright:#DCB16A;
+  --brass-lift:#F4EDE1;
+  --ok:        #2D7356;
+  --ok-bright: #5FBF93;
+  --sans:  "Assistant", system-ui, -apple-system, "Segoe UI", Arial, sans-serif;
+  --display: "Rubik", "Assistant", system-ui, Arial, sans-serif;
+  --mono: "JetBrains Mono", ui-monospace, "SF Mono", Menlo, monospace;
+  --r: 18px; --r-sm: 12px;
+}
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) {
+  --paper:#12181F; --surface:#1A222C; --sunk:#202935; --ink:#E9ECF0; --ink-2:#A3ADB8; --line:#2A3440;
+  --brass:#C99A55; --brass-deep:#DCB16A; --brass-lift:#2A2418; --ok:#5FBF93;
+  color-scheme: dark; } }
+:root[data-theme="dark"] {
+  --paper:#12181F; --surface:#1A222C; --sunk:#202935; --ink:#E9ECF0; --ink-2:#A3ADB8; --line:#2A3440;
+  --brass:#C99A55; --brass-deep:#DCB16A; --brass-lift:#2A2418; --ok:#5FBF93;
+  color-scheme: dark; }
+
+* { box-sizing: border-box; }
+body { margin: 0; }
+img { max-width: 100%; }
+[hidden] { display: none !important; }
+html { scroll-behavior: smooth; }
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } *, *::before, *::after { animation: none !important; transition: none !important; } }
+body { background: var(--paper); color: var(--ink); font-family: var(--sans); font-size: 18px; line-height: 1.65; -webkit-font-smoothing: antialiased; direction: rtl; }
+body::before { content: ""; position: fixed; inset: 0 0 auto; height: env(safe-area-inset-top, 0px); z-index: 30; background: var(--rail); }
+h1, h2, h3 { font-family: var(--display); line-height: 1.2; margin: 0; text-wrap: balance; }
+p { margin: 0; }
+a { color: inherit; }
+.ltr { direction: ltr; unicode-bidi: isolate; display: inline-block; }
+:focus-visible { outline: 2px solid var(--brass-bright); outline-offset: 3px; border-radius: 6px; }
+
+.wrap { max-width: 1160px; margin: 0 auto; padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); }
+@media (min-width: 720px) { .wrap { padding-left: max(32px, env(safe-area-inset-left, 0px)); padding-right: max(32px, env(safe-area-inset-right, 0px)); } }
+
+.eyebrow { font: 700 14px var(--sans); letter-spacing: .04em; color: var(--brass); display: flex; align-items: center; gap: 10px; }
+.eyebrow::before { content: ""; width: 22px; height: 2px; background: currentColor; border-radius: 2px; }
+.btn { display: inline-flex; align-items: center; gap: 10px; font: 700 16.5px/1 var(--sans); padding: 15px 24px; border-radius: 999px; text-decoration: none; border: 1px solid transparent; cursor: pointer; transition: transform .15s ease, background .15s ease; }
+.btn:hover { transform: translateY(-1px); }
+.btn svg { transform: scaleX(-1); }
+.btn-brass { background: var(--brass-bright); color: #1B140A; }
+.btn-brass:hover { background: #E7BF7C; }
+.btn-ghost { color: var(--rail-ink); border-color: rgba(255,255,255,.22); }
+.btn-ghost:hover { background: rgba(255,255,255,.06); }
+
+/* ---------- Header ---------- */
+.top { position: sticky; top: env(safe-area-inset-top, 0px); z-index: 20; background: rgba(24,32,41,.9); backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px); border-bottom: 1px solid var(--rail-line); }
+.top .wrap { display: flex; align-items: center; justify-content: space-between; gap: 16px; height: 68px; }
+.brand { display: flex; align-items: center; gap: 10px; text-decoration: none; color: var(--rail-ink); font: 700 21px var(--display); direction: ltr; }
+.brand-mark { width: 34px; height: 34px; border-radius: 10px; background: linear-gradient(145deg, var(--brass-bright), #A67C3D); display: grid; place-items: center; }
+.brand b { color: var(--brass-bright); font-weight: 700; }
+.nav { display: flex; gap: 30px; }
+.nav a { color: var(--rail-mute); text-decoration: none; font-weight: 600; font-size: 16px; }
+.nav a:hover { color: var(--rail-ink); }
+.top .btn { padding: 11px 20px; font-size: 15.5px; }
+@media (max-width: 860px) { .nav { display: none; } }
+
+/* ---------- Hero ---------- */
+.hero { background: var(--rail); color: var(--rail-ink); position: relative; overflow: hidden; }
+.hero::before { content: ""; position: absolute; inset: 0; background: radial-gradient(55% 60% at 12% 0%, rgba(220,177,106,.22), transparent 70%), radial-gradient(40% 50% at 100% 100%, rgba(220,177,106,.08), transparent 70%); pointer-events: none; }
+.hero::after { content: ""; position: absolute; inset: 0; background-image: linear-gradient(var(--rail-line) 1px, transparent 1px), linear-gradient(90deg, var(--rail-line) 1px, transparent 1px); background-size: 48px 48px; mask-image: linear-gradient(180deg, rgba(0,0,0,.5), transparent 85%); -webkit-mask-image: linear-gradient(180deg, rgba(0,0,0,.5), transparent 85%); pointer-events: none; }
+.hero .wrap { position: relative; z-index: 1; display: grid; grid-template-columns: 1.08fr .92fr; gap: 56px; align-items: center; padding-block: 88px 96px; }
+.hero h1 { font-size: clamp(38px, 5.2vw, 62px); font-weight: 700; margin-top: 18px; line-height: 1.12; }
+.hero h1 em { font-style: normal; color: var(--brass-bright); }
+.hero .lede { color: var(--rail-mute); font-size: 20px; margin-top: 22px; max-width: 32em; }
+.hero .ctas { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 34px; }
+.hero .partner { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; margin-top: 40px; color: var(--rail-mute); font-size: 15.5px; }
+.hero .partner span { font: 500 12.5px var(--mono); padding: 5px 11px; border: 1px solid var(--rail-line); border-radius: 999px; color: var(--rail-ink); }
+@media (max-width: 960px) { .hero .wrap { grid-template-columns: 1fr; padding-block: 56px 64px; gap: 44px; } }
+
+/* Bot run log */
+.run { background: var(--rail-2); border: 1px solid var(--rail-line); border-radius: var(--r); box-shadow: 0 30px 60px -30px rgba(0,0,0,.6); overflow: hidden; min-width: 0; }
+.run-head { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 14px 18px; border-bottom: 1px solid var(--rail-line); }
+.run-title { font: 500 13px var(--mono); color: var(--rail-ink); display: flex; align-items: center; gap: 10px; min-width: 0; direction: ltr; }
+.run-title i { width: 8px; height: 8px; border-radius: 50%; background: var(--ok-bright); box-shadow: 0 0 0 4px rgba(95,191,147,.16); flex: none; animation: pulse 2s ease-in-out infinite; }
+@keyframes pulse { 50% { box-shadow: 0 0 0 7px rgba(95,191,147,.04); } }
+.run-tag { font-size: 13px; font-weight: 600; color: var(--rail-mute); white-space: nowrap; }
+.steps { list-style: none; margin: 0; padding: 10px 0; }
+.steps li { display: grid; grid-template-columns: 62px 22px 1fr auto; align-items: center; gap: 10px; padding: 9px 18px; font-size: 15.5px; line-height: 1.4; color: var(--rail-ink); animation: rise .5s ease both; }
+.steps li:nth-child(2){animation-delay:.12s}.steps li:nth-child(3){animation-delay:.24s}.steps li:nth-child(4){animation-delay:.36s}.steps li:nth-child(5){animation-delay:.48s}.steps li:nth-child(6){animation-delay:.6s}
+@keyframes rise { from { transform: translateY(6px); } }
+.steps time { color: var(--rail-mute); font: 12px var(--mono); direction: ltr; }
+.steps .chk { width: 18px; height: 18px; border-radius: 50%; background: rgba(95,191,147,.16); display: grid; place-items: center; }
+.steps .chk svg { width: 10px; height: 10px; }
+.steps .now .chk { background: rgba(220,177,106,.18); }
+.steps .now .chk::after { content: ""; width: 6px; height: 6px; border-radius: 50%; background: var(--brass-bright); animation: pulse2 1.2s ease-in-out infinite; }
+@keyframes pulse2 { 50% { opacity: .3; } }
+.steps .now { color: var(--brass-bright); }
+.steps em { font-style: normal; color: var(--rail-mute); font-size: 13px; white-space: nowrap; }
+.run-foot { display: grid; grid-template-columns: repeat(3, 1fr); border-top: 1px solid var(--rail-line); }
+.run-foot div { padding: 14px 18px; border-inline-start: 1px solid var(--rail-line); }
+.run-foot div:first-child { border-inline-start: 0; }
+.run-foot b { display: block; font: 600 20px var(--display); color: var(--rail-ink); font-variant-numeric: tabular-nums; }
+.run-foot span { font-size: 13.5px; color: var(--rail-mute); }
+.run-note { padding: 0 18px 14px; font-size: 12.5px; color: var(--rail-mute); opacity: .75; }
+@media (max-width: 460px) { .steps li { grid-template-columns: 22px 1fr; } .steps time, .steps em { display: none; } }
+
+/* ---------- Results band ---------- */
+.results { background: var(--surface); border-bottom: 1px solid var(--line); }
+.results .wrap { display: grid; grid-template-columns: 1.1fr repeat(3, 1fr); gap: 24px; padding-block: 44px; align-items: center; }
+.results h2 { font-size: 22px; font-weight: 600; }
+.results p.sub { color: var(--ink-2); font-size: 15.5px; margin-top: 6px; }
+.stat b { display: block; font: 600 clamp(30px, 3.4vw, 40px)/1 var(--display); color: var(--brass-deep); font-variant-numeric: tabular-nums; direction: ltr; text-align: right; }
+.stat span { display: block; margin-top: 10px; color: var(--ink-2); font-size: 16px; }
+@media (max-width: 860px) { .results .wrap { grid-template-columns: 1fr 1fr; } .results .wrap > div:first-child { grid-column: 1 / -1; } }
+@media (max-width: 460px) { .results .wrap { grid-template-columns: 1fr; } }
+
+/* ---------- Sections ---------- */
+section.block { padding-block: 104px; }
+section.block + section.block { padding-top: 0; }
+.head { display: grid; grid-template-columns: 1fr 1fr; gap: 40px; align-items: end; margin-bottom: 52px; }
+.head h2 { font-size: clamp(30px, 3.6vw, 44px); font-weight: 700; margin-top: 14px; }
+.head p { color: var(--ink-2); font-size: 18.5px; max-width: 32em; }
+@media (max-width: 860px) { section.block { padding-block: 72px; } .head { grid-template-columns: 1fr; gap: 16px; margin-bottom: 36px; } }
+
+/* What is RPA */
+.traits { display: grid; grid-template-columns: repeat(4, 1fr); border-top: 1px solid var(--line); }
+.trait { padding-block: 28px 8px; padding-inline: 0 28px; min-width: 0; }
+.trait + .trait { padding-inline-start: 28px; border-inline-start: 1px solid var(--line); }
+.trait .k { font: 500 12px var(--mono); color: var(--brass); letter-spacing: .08em; }
+.trait h3 { font-size: 21px; font-weight: 600; margin-top: 12px; }
+.trait p { color: var(--ink-2); margin-top: 8px; font-size: 16.5px; }
+@media (max-width: 860px) { .traits { grid-template-columns: 1fr 1fr; } .trait:nth-child(3) { padding-inline-start: 0; border-inline-start: 0; } .trait { padding-bottom: 24px; } }
+@media (max-width: 460px) { .traits { grid-template-columns: 1fr; } .trait, .trait + .trait { padding-inline: 0; border-inline-start: 0; border-bottom: 1px solid var(--line); } }
+
+/* Services */
+.services { display: grid; grid-template-columns: repeat(2, 1fr); gap: 20px; }
+.svc { background: var(--surface); border: 1px solid var(--line); border-radius: var(--r); padding: 32px; display: grid; grid-template-columns: 52px 1fr; gap: 20px; min-width: 0; transition: border-color .2s ease, transform .2s ease; }
+.svc:hover { border-color: var(--brass); transform: translateY(-2px); }
+.ico { width: 52px; height: 52px; border-radius: 14px; background: var(--brass-lift); color: var(--brass-deep); display: grid; place-items: center; }
+.ico svg { width: 26px; height: 26px; fill: none; stroke: currentColor; stroke-width: 1.7; stroke-linecap: round; stroke-linejoin: round; }
+.svc h3 { font-size: 22px; font-weight: 600; }
+.svc p { color: var(--ink-2); margin-top: 8px; }
+.svc ul { list-style: none; margin: 16px 0 0; padding: 0; display: flex; flex-wrap: wrap; gap: 8px; }
+.svc li { font-size: 14.5px; font-weight: 600; padding: 5px 13px; border-radius: 999px; background: var(--sunk); color: var(--ink-2); }
+@media (max-width: 860px) { .services { grid-template-columns: 1fr; } }
+@media (max-width: 460px) { .svc { grid-template-columns: 1fr; padding: 24px; } }
+
+.uipath { margin-top: 20px; background: var(--rail); color: var(--rail-ink); border-radius: var(--r); padding: 36px 40px; display: grid; grid-template-columns: auto 1fr auto; gap: 32px; align-items: center; position: relative; overflow: hidden; }
+.uipath::before { content: ""; position: absolute; inset: 0; background: radial-gradient(50% 120% at 0% 0%, rgba(220,177,106,.18), transparent 70%); }
+.uipath > * { position: relative; }
+.uipath .badge { font: 600 14px var(--mono); padding: 12px 16px; border: 1px solid rgba(220,177,106,.4); border-radius: 12px; color: var(--brass-bright); white-space: nowrap; }
+.uipath h3 { font-size: 23px; font-weight: 600; }
+.uipath p { color: var(--rail-mute); margin-top: 6px; max-width: 40em; }
+@media (max-width: 860px) { .uipath { grid-template-columns: 1fr; gap: 18px; padding: 28px 24px; } .uipath .badge, .uipath .btn { justify-self: start; } }
+
+/* Approach */
+.approach { display: grid; grid-template-columns: repeat(4, 1fr); }
+.phase { padding-inline-end: 24px; min-width: 0; }
+.phase .n { display: flex; align-items: center; gap: 12px; margin-bottom: 22px; }
+.phase .n b { width: 44px; height: 44px; border-radius: 50%; border: 1.5px solid var(--brass); color: var(--brass-deep); background: var(--paper); display: grid; place-items: center; font: 600 15px var(--mono); flex: none; }
+.phase .n::after { content: ""; flex: 1; height: 1.5px; background: repeating-linear-gradient(90deg, var(--brass) 0 6px, transparent 6px 12px); opacity: .5; }
+.phase:last-child .n::after { opacity: 0; }
+.phase h3 { font-size: 21px; font-weight: 600; }
+.phase p { color: var(--ink-2); margin-top: 8px; font-size: 16.5px; }
+@media (max-width: 860px) { .approach { grid-template-columns: 1fr 1fr; row-gap: 36px; } .phase:nth-child(2) .n::after { opacity: 0; } }
+@media (max-width: 460px) { .approach { grid-template-columns: 1fr; } .phase .n::after { opacity: 0; } }
+
+/* Advantages */
+.adv { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1px; background: var(--line); border: 1px solid var(--line); border-radius: var(--r); overflow: hidden; }
+.adv div { background: var(--surface); padding: 30px; min-width: 0; }
+.adv h3 { font-size: 20px; font-weight: 600; display: flex; align-items: center; gap: 10px; }
+.adv h3::before { content: ""; width: 8px; height: 8px; border-radius: 2px; background: var(--brass); transform: rotate(45deg); flex: none; }
+.adv p { color: var(--ink-2); margin-top: 8px; font-size: 16.5px; }
+@media (max-width: 860px) { .adv { grid-template-columns: 1fr 1fr; } }
+@media (max-width: 460px) { .adv { grid-template-columns: 1fr; } }
+
+/* About */
+.about { display: grid; grid-template-columns: .9fr 1.1fr; gap: 64px; align-items: start; }
+.about .big { font: 600 clamp(26px, 3vw, 36px)/1.35 var(--display); text-wrap: balance; margin-top: 14px; }
+.about .big em { font-style: normal; color: var(--brass-deep); }
+.pillars { display: grid; gap: 28px; }
+.pillar { display: grid; grid-template-columns: 150px 1fr; gap: 20px; padding-top: 24px; border-top: 1px solid var(--line); }
+.pillar h3 { font-size: 18px; font-weight: 600; }
+.pillar p { color: var(--ink-2); font-size: 17px; }
+@media (max-width: 860px) { .about { grid-template-columns: 1fr; gap: 32px; } }
+@media (max-width: 460px) { .pillar { grid-template-columns: 1fr; gap: 6px; } }
+
+/* Contact */
+.contact { background: var(--rail); color: var(--rail-ink); position: relative; overflow: hidden; }
+.contact::before { content: ""; position: absolute; inset: 0; background: radial-gradient(50% 60% at 100% 0%, rgba(220,177,106,.16), transparent 70%); }
+.contact .wrap { position: relative; display: grid; grid-template-columns: .9fr 1.1fr; gap: 64px; padding-block: 104px; }
+.contact h2 { font-size: clamp(32px, 4vw, 48px); font-weight: 700; margin-top: 14px; }
+.contact .lede { color: var(--rail-mute); font-size: 19px; margin-top: 16px; max-width: 28em; }
+.details { margin-top: 40px; display: grid; gap: 4px; }
+.detail { display: grid; grid-template-columns: 80px 1fr auto; gap: 12px; align-items: center; padding: 14px 0; border-top: 1px solid var(--rail-line); }
+.detail > span { font-size: 14px; font-weight: 700; color: var(--rail-mute); }
+.detail a, .detail b { color: var(--rail-ink); font-weight: 600; font-size: 18px; text-decoration: none; overflow-wrap: anywhere; justify-self: start; }
+.copy { font: 600 13.5px var(--sans); color: var(--brass-bright); background: none; border: 1px solid rgba(220,177,106,.35); border-radius: 999px; padding: 5px 14px; cursor: pointer; }
+.copy:hover { background: rgba(220,177,106,.1); }
+form { background: var(--rail-2); border: 1px solid var(--rail-line); border-radius: var(--r); padding: 32px; display: grid; grid-template-columns: 1fr 1fr; gap: 16px; align-self: start; min-width: 0; }
+form .full { grid-column: 1 / -1; }
+label { display: grid; gap: 7px; font-size: 15px; font-weight: 600; color: var(--rail-mute); }
+label i { color: var(--brass-bright); font-style: normal; }
+input, textarea { font: 17px var(--sans); color: var(--rail-ink); background: rgba(255,255,255,.04); border: 1px solid rgba(255,255,255,.14); border-radius: 10px; padding: 12px 14px; width: 100%; min-width: 0; color-scheme: dark; }
+input[type="email"] { direction: ltr; text-align: right; }
+textarea { min-height: 120px; resize: vertical; }
+input:focus, textarea:focus { outline: none; border-color: var(--brass-bright); box-shadow: 0 0 0 3px rgba(220,177,106,.18); }
+form .btn { justify-self: start; }
+.sent { grid-column: 1 / -1; font-size: 16px; color: var(--ok-bright); }
+@media (max-width: 860px) { .contact .wrap { grid-template-columns: 1fr; gap: 44px; padding-block: 72px; } }
+@media (max-width: 520px) { form { grid-template-columns: 1fr; padding: 22px; } .detail { grid-template-columns: 1fr auto; } .detail > span:first-child { grid-column: 1 / -1; } }
+
+footer { background: var(--rail); color: var(--rail-mute); border-top: 1px solid var(--rail-line); font-size: 15px; }
+footer .wrap { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 12px; padding-block: 26px; }
+footer a { color: var(--rail-mute); text-decoration: none; }
+footer a:hover { color: var(--rail-ink); }
+</style>
+</head>
+<body>
+<header class="top">
+  <div class="wrap">
+    <a class="brand" href="#top" aria-label="RoboBot, לעמוד הראשי">
+      <span class="brand-mark" aria-hidden="true">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#1B140A" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="7" width="16" height="12" rx="3"/><path d="M12 3v4M9 12h.01M15 12h.01M9 16h6"/></svg>
+      </span>
+      <span>Robo<b>Bot</b></span>
+    </a>
+    <nav class="nav" aria-label="ניווט ראשי">
+      <a href="#rpa">מה זה RPA</a>
+      <a href="#services">שירותים</a>
+      <a href="#approach">איך אנחנו עובדים</a>
+      <a href="#about">אודות</a>
+    </nav>
+    <a class="btn btn-brass" href="#contact">דברו איתנו</a>
+  </div>
+</header>
+
+<main id="top">
+  <section class="hero">
+    <div class="wrap">
+      <div>
+        <div class="eyebrow">אוטומציה רובוטית של תהליכים · RPA</div>
+        <h1>רובוטי תוכנה לעבודה שהצוות שלכם <em>לא צריך לעשות ידנית.</em></h1>
+        <p class="lede">RoboBot מתכננת, בונה ומתחזקת בוטים שמריצים את התהליכים הדיגיטליים החוזרים בארגון, דרך המערכות שכבר יש לכם. מהר יותר, בלי טעויות, מסביב לשעון.</p>
+        <div class="ctas">
+          <a class="btn btn-brass" href="#contact">לתיאום בדיקת תהליך
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+          </a>
+          <a class="btn btn-ghost" href="#services">לשירותים שלנו</a>
+        </div>
+        <div class="partner">פתרונות על <span>UiPath</span> · יותר מ־4 שנות ניסיון בפרויקטי RPA</div>
+      </div>
+
+      <div class="run" aria-label="דוגמה לריצה של בוט">
+        <div class="run-head">
+          <div class="run-title"><i aria-hidden="true"></i>Invoice_Processing.bot</div>
+          <div class="run-tag">בוט אוטונומי · רץ עכשיו</div>
+        </div>
+        <ol class="steps">
+          <li><time>06:00:02</time><span class="chk"><svg viewBox="0 0 12 12" fill="none" stroke="#5FBF93" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M2.5 6.2l2.3 2.3 4.7-5"/></svg></span>קליטת חשבוניות חדשות מהמייל<em>38 קבצים</em></li>
+          <li><time>06:00:41</time><span class="chk"><svg viewBox="0 0 12 12" fill="none" stroke="#5FBF93" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M2.5 6.2l2.3 2.3 4.7-5"/></svg></span>חילוץ ספק, סכום ומע״מ<em>38 / 38</em></li>
+          <li><time>06:02:15</time><span class="chk"><svg viewBox="0 0 12 12" fill="none" stroke="#5FBF93" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M2.5 6.2l2.3 2.3 4.7-5"/></svg></span>התאמה להזמנות רכש<em>36 הותאמו</em></li>
+          <li><time>06:03:52</time><span class="chk"><svg viewBox="0 0 12 12" fill="none" stroke="#5FBF93" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M2.5 6.2l2.3 2.3 4.7-5"/></svg></span>העברת 2 חריגות לכספים<em>סומנו</em></li>
+          <li><time>06:04:10</time><span class="chk"><svg viewBox="0 0 12 12" fill="none" stroke="#5FBF93" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M2.5 6.2l2.3 2.3 4.7-5"/></svg></span>רישום הפקודות ב־ERP<em>36 נרשמו</em></li>
+          <li class="now"><time>06:05:31</time><span class="chk"></span>שליחת סיכום יומי לצוות<em>בביצוע</em></li>
+        </ol>
+        <div class="run-foot">
+          <div><b class="ltr">5:29</b><span>דקות ריצה</span></div>
+          <div><b>0</b><span>טעויות הקלדה</span></div>
+          <div><b class="ltr">24/7</b><span>זמינות</span></div>
+        </div>
+        <div class="run-note">דוגמה להמחשה של ריצת בוט טיפוסית</div>
+      </div>
+    </div>
+  </section>
+
+  <section class="results" aria-label="תוצאות טיפוסיות">
+    <div class="wrap">
+      <div>
+        <h2>מה אוטומציה מחזירה בדרך כלל</h2>
+        <p class="sub">טווחים מקובלים בפרויקטי RPA מוגדרים היטב</p>
+      </div>
+      <div class="stat"><b>25%–60%</b><span>הפחתת עלות התהליך</span></div>
+      <div class="stat"><b>50%–300%</b><span>עלייה בפריון</span></div>
+      <div class="stat"><b>×3–×6</b><span>החזר השקעה בשנה הראשונה</span></div>
+    </div>
+  </section>
+
+  <section class="block" id="rpa">
+    <div class="wrap">
+      <div class="head">
+        <div>
+          <div class="eyebrow">מה זה RPA</div>
+          <h2>עובד דיגיטלי שמשתמש במערכות שלכם כמו שאדם היה עושה</h2>
+        </div>
+        <p>RPA, אוטומציה רובוטית של תהליכים, מאפשרת לבוטים לבצע עבודה חוזרת ומבוססת כללים על המסך: העתקת נתונים בין מערכות, מילוי טפסים, בדיקת רשומות ושליחת דוחות. בלי לשנות את המערכות הקיימות.</p>
+      </div>
+      <div class="traits">
+        <div class="trait"><div class="k">APPROACH</div><h3>מבוסס טכנולוגיה</h3><p>שיטה מסודרת לאוטומציה של תהליכים דיגיטליים מקצה לקצה.</p></div>
+        <div class="trait"><div class="k">RULES</div><h3>מונחה כללים</h3><p>הבוט מבצע את כללי העבודה שהגדרתם, באותה צורה בכל פעם.</p></div>
+        <div class="trait"><div class="k">INTERFACE</div><h3>עובד על המסכים שלכם</h3><p>פועל דרך הממשקים של המערכות שכבר קיימות בארגון.</p></div>
+        <div class="trait"><div class="k">PROCESS</div><h3>צעדים כמו של אדם</h3><p>מחקה את הלחיצות, ההקלדות והבדיקות שעובד היה מבצע.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="block" id="services">
+    <div class="wrap">
+      <div class="head">
+        <div>
+          <div class="eyebrow">שירותים</div>
+          <h2>אוטומציה מקצה לקצה, מהמיפוי הראשון ועד הריצה המאה</h2>
+        </div>
+        <p>אנחנו מלווים את התהליך מהניתוח, דרך הפיתוח והאינטגרציה ועד התחזוקה השוטפת, כדי שהבוטים ימשיכו לעבוד גם אחרי העלייה לאוויר.</p>
+      </div>
+      <div class="services">
+        <article class="svc">
+          <div class="ico"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="6.5"/><path d="M20 20l-4.2-4.2M8.5 11h5M11 8.5v5"/></svg></div>
+          <div><h3>ניתוח ושיפור תהליכים</h3><p>ממפים איך העבודה נעשית היום, מאתרים את השלבים ששווה להפוך לאוטומטיים ומתכננים סביבם פתרון RPA.</p>
+            <ul><li>מיפוי תהליכים</li><li>איתור הזדמנויות</li><li>תכנון הפתרון</li></ul></div>
+        </article>
+        <article class="svc">
+          <div class="ico"><svg viewBox="0 0 24 24"><path d="M8 8l-4 4 4 4M16 8l4 4-4 4M13.5 5l-3 14"/></svg></div>
+          <div><h3>פיתוח RPA בהתאמה אישית</h3><p>בוטים שנבנים לפי הדרישות שלכם ומשתלבים בדרך שבה הצוות כבר עובד.</p>
+            <ul><li>בוטים אוטונומיים ובליווי עובד</li><li>טיפול בחריגות</li><li>בדיקות</li></ul></div>
+        </article>
+        <article class="svc">
+          <div class="ico"><svg viewBox="0 0 24 24"><path d="M14 6.5h3.5A2.5 2.5 0 0120 9v8.5a2.5 2.5 0 01-2.5 2.5H9a2.5 2.5 0 01-2.5-2.5V14"/><path d="M10 4H4v6M4 4l9 9"/></svg></div>
+          <div><h3>אינטגרציה עם מערכות קיימות</h3><p>מחברים את הבוטים למערכות ולאפליקציות שלכם, כך שהמידע עובר ביניהן בלי עבודה ידנית.</p>
+            <ul><li>ERP ו־CRM</li><li>מייל ו־Excel</li><li>פורטלים באינטרנט</li></ul></div>
+        </article>
+        <article class="svc">
+          <div class="ico"><svg viewBox="0 0 24 24"><path d="M12 3l7 3v5.5c0 4.3-3 7.9-7 9.5-4-1.6-7-5.2-7-9.5V6l7-3z"/><path d="M9 12l2 2 4-4"/></svg></div>
+          <div><h3>תחזוקה ותמיכה</h3><p>ניטור ועדכונים שוטפים ששומרים על כל בוט יציב, מהיר ואמין גם כשהמערכות שלכם משתנות.</p>
+            <ul><li>ניטור</li><li>עדכונים</li><li>שיפור ביצועים</li></ul></div>
+        </article>
+      </div>
+      <div class="uipath">
+        <div class="badge">UiPath</div>
+        <div>
+          <h3>פתרונות אוטומציה על פלטפורמת UiPath</h3>
+          <p>אנחנו מתכננים ומפתחים את הפתרונות על UiPath, פלטפורמת RPA מובילה לארגונים, כדי לקבל בוטים מאובטחים, שגדלים איתכם וקלים לתחזוקה.</p>
+        </div>
+        <a class="btn btn-brass" href="#contact">להתחיל פרויקט</a>
+      </div>
+    </div>
+  </section>
+
+  <section class="block" id="approach">
+    <div class="wrap">
+      <div class="head">
+        <div>
+          <div class="eyebrow">איך אנחנו עובדים</div>
+          <h2>קודם מבינים את התהליך. אחר כך הופכים אותו לאוטומטי.</h2>
+        </div>
+        <p>כל פרויקט עובר את אותם ארבעה שלבים, כדי שהאוטומציה תתאים לעסק ותמשיך להחזיר את ההשקעה.</p>
+      </div>
+      <div class="approach">
+        <div class="phase"><div class="n"><b>01</b></div><h3>הלקוח במרכז</h3><p>פתרונות שנבנים סביב הצרכים של העסק ושל האנשים שמריצים את התהליך.</p></div>
+        <div class="phase"><div class="n"><b>02</b></div><h3>הבנת התהליך לעומק</h3><p>לומדים את התהליך עד הסוף לפני שכותבים שורת אוטומציה אחת.</p></div>
+        <div class="phase"><div class="n"><b>03</b></div><h3>אוטומציה חכמה</h3><p>בוטים יעילים שגדלים עם הנפח ונשארים קלים לתחזוקה.</p></div>
+        <div class="phase"><div class="n"><b>04</b></div><h3>ערך לטווח ארוך</h3><p>בנוי ליציבות, לצמיחה ולהחזר השקעה שאפשר למדוד.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="block" id="advantages">
+    <div class="wrap">
+      <div class="head">
+        <div>
+          <div class="eyebrow">היתרונות</div>
+          <h2>מה משתנה כשהבוטים לוקחים פיקוד</h2>
+        </div>
+        <p>RPA מייעל את העבודה בלי לגעת במערכות הקיימות, ומפנה את הצוות למשימות שבאמת צריכות בן אדם.</p>
+      </div>
+      <div class="adv">
+        <div><h3>יעילות תפעולית</h3><p>התהליך רץ מתחילתו ועד סופו, בלי לחכות בתיבת המייל של מישהו.</p></div>
+        <div><h3>הפחתת עלויות</h3><p>פחות שעות עבודה ידנית על משימות חוזרות, חודש אחרי חודש.</p></div>
+        <div><h3>אפס טעויות</h3><p>בלי טעויות הקלדה, שורות שדולגו או העתק־הדבק שגוי.</p></div>
+        <div><h3>גדילה בלי מאמץ</h3><p>עומס עונתי? מוסיפים קיבולת לבוט, לא עובדים.</p></div>
+        <div><h3>ביצוע מהיר</h3><p>עבודה שלקחה שעות מסתיימת בדקות.</p></div>
+        <div><h3>המשכיות עסקית</h3><p>הבוטים עובדים גם בלילות, בסופי שבוע ובחגים.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="block" id="about">
+    <div class="wrap about">
+      <div>
+        <div class="eyebrow">אודות RoboBot</div>
+        <p class="big">הקמנו את RoboBot כדי להביא <em>ערך עסקי שאפשר למדוד</em> באמצעות אוטומציה. ארבע שנים ופרויקטים רבים אחר כך, זה עדיין המדד שלנו.</p>
+      </div>
+      <div class="pillars">
+        <div class="pillar"><h3>הגישה שלנו</h3><p>בוחרים את האוטומציה שעושה שינוי אמיתי, עם דגש על יעילות, דיוק ועמידות.</p></div>
+        <div class="pillar"><h3>שותפות עם הלקוח</h3><p>בונים שותפויות ארוכות טווח: פתרונות מותאמים, הקפדה על רגולציה ושיפור מתמיד.</p></div>
+        <div class="pillar"><h3>תוצאות מוכחות</h3><p>יותר מארבע שנים של פרויקטי RPA בתעשיות שונות, ומחויבות קבועה לחדשנות ולאיכות.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="contact" id="contact">
+    <div class="wrap">
+      <div>
+        <div class="eyebrow">צור קשר</div>
+        <h2>איזה תהליך הייתם הופכים לאוטומטי קודם?</h2>
+        <p class="lede">ספרו לנו עליו. נבדוק אותו איתכם ונגיד לכם בכנות אם בוט הוא הפתרון הנכון.</p>
+        <div class="details">
+          <div class="detail"><span>טלפון</span><a href="tel:+972549462466" class="ltr">054-946-2466</a><button class="copy" type="button" data-copy="054-946-2466">העתקה</button></div>
+          <div class="detail"><span>מייל</span><a href="mailto:shay@robobot-il.com" class="ltr">shay@robobot-il.com</a><button class="copy" type="button" data-copy="shay@robobot-il.com">העתקה</button></div>
+          <div class="detail"><span>משרד</span><b>יוסף אבו 7, נתיבות</b><span></span></div>
+        </div>
+      </div>
+      <form id="contact-form" novalidate>
+        <label>שם פרטי<input id="f-first" name="first" autocomplete="given-name" placeholder="דנה"></label>
+        <label>שם משפחה<input id="f-last" name="last" autocomplete="family-name" placeholder="לוי"></label>
+        <label class="full">מייל <i>*</i><input id="f-email" name="email" type="email" required autocomplete="email" placeholder="dana@company.co.il"></label>
+        <label class="full">איזה תהליך גוזל לצוות שלכם זמן? <i>*</i><textarea id="f-msg" name="message" required placeholder="לדוגמה: כל בוקר מעתיקים הזמנות מהפורטל לפריוריטי…"></textarea></label>
+        <button class="btn btn-brass" type="submit">שליחה</button>
+        <p class="sent" id="sent" hidden></p>
+      </form>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <span>© 2026 RoboBot · פתרונות RPA</span>
+    <span><a href="#services">שירותים</a> · <a href="#about">אודות</a> · <a href="#contact">צור קשר</a></span>
+  </div>
+</footer>
+
+<script>
+document.querySelectorAll('.copy').forEach(b => b.addEventListener('click', () => {
+  const done = () => { b.textContent = 'הועתק'; setTimeout(() => b.textContent = 'העתקה', 1600); };
+  try { navigator.clipboard.writeText(b.dataset.copy).then(done, () => select(b)); } catch (e) { select(b); }
+}));
+function select(b) {
+  const r = document.createRange(); r.selectNodeContents(b.previousElementSibling);
+  const s = getSelection(); s.removeAllRanges(); s.addRange(r);
+}
+document.getElementById('contact-form').addEventListener('submit', e => {
+  e.preventDefault();
+  const f = e.target, out = document.getElementById('sent');
+  const warn = (msg, el) => { out.style.color = 'var(--brass-bright)'; out.textContent = msg; out.hidden = false; el.focus(); };
+  if (!/^\S+@\S+\.\S+$/.test(f.email.value.trim())) return warn('נא להזין כתובת מייל תקינה כדי שנוכל לחזור אליכם.', f.email);
+  if (!f.message.value.trim()) return warn('ספרו לנו בקצרה על התהליך שתרצו להפוך לאוטומטי.', f.message);
+  const name = (f.first.value + ' ' + f.last.value).trim();
+  const body = f.message.value.trim() + '\n\n' + (name ? name + '\n' : '') + f.email.value.trim();
+  location.href = 'mailto:shay@robobot-il.com?subject=' + encodeURIComponent('פנייה מהאתר' + (name ? ' – ' + name : '')) + '&body=' + encodeURIComponent(body);
+  out.style.color = ''; out.textContent = 'נפתחה תוכנת המייל עם הפנייה שלכם. אם היא לא נפתחה, כתבו לנו ל־shay@robobot-il.com.'; out.hidden = false;
+});
+</script>
+</body>
+</html>
