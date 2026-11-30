@@ -103,7 +103,7 @@ a { color: inherit; }
 /* Bot run log */
 .run { background: var(--rail-2); border: 1px solid var(--rail-line); border-radius: var(--r); box-shadow: 0 30px 60px -30px rgba(0,0,0,.6); overflow: hidden; min-width: 0; }
 .run-head { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 14px 18px; border-bottom: 1px solid var(--rail-line); }
-.run-title { font: 500 13px var(--mono); color: var(--rail-ink); display: flex; align-items: center; gap: 10px; min-width: 0; direction: ltr; }
+.run-title { font: 600 15px var(--sans); color: var(--rail-ink); display: flex; align-items: center; gap: 10px; min-width: 0; }
 .run-title i { width: 8px; height: 8px; border-radius: 50%; background: var(--ok-bright); box-shadow: 0 0 0 4px rgba(95,191,147,.16); flex: none; animation: pulse 2s ease-in-out infinite; }
 @keyframes pulse { 50% { box-shadow: 0 0 0 7px rgba(95,191,147,.04); } }
 .run-tag { font-size: 13px; font-weight: 600; color: var(--rail-mute); white-space: nowrap; }
@@ -149,7 +149,7 @@ section.block + section.block { padding-top: 0; }
 .traits { display: grid; grid-template-columns: repeat(4, 1fr); border-top: 1px solid var(--line); }
 .trait { padding-block: 28px 8px; padding-inline: 0 28px; min-width: 0; }
 .trait + .trait { padding-inline-start: 28px; border-inline-start: 1px solid var(--line); }
-.trait .k { font: 500 12px var(--mono); color: var(--brass); letter-spacing: .08em; }
+.trait .k { font: 700 13.5px var(--sans); color: var(--brass); }
 .trait h3 { font-size: 21px; font-weight: 600; margin-top: 12px; }
 .trait p { color: var(--ink-2); margin-top: 8px; font-size: 16.5px; }
 @media (max-width: 860px) { .traits { grid-template-columns: 1fr 1fr; } .trait:nth-child(3) { padding-inline-start: 0; border-inline-start: 0; } .trait { padding-bottom: 24px; } }
@@ -258,7 +258,7 @@ footer a:hover { color: var(--rail-ink); }
     <div class="wrap">
       <div>
         <div class="eyebrow">אוטומציה רובוטית של תהליכים · RPA</div>
-        <h1>רובוטי תוכנה לעבודה שהצוות שלכם <em>לא צריך לעשות ידנית.</em></h1>
+        <h1>בוט שהוא <em>חלק מהצוות.</em></h1>
         <p class="lede">RoboBot מתכננת, בונה ומתחזקת בוטים שמריצים את התהליכים הדיגיטליים החוזרים בארגון, דרך המערכות שכבר יש לכם. מהר יותר, בלי טעויות, מסביב לשעון.</p>
         <div class="ctas">
           <a class="btn btn-brass" href="#contact">לתיאום בדיקת תהליך
@@ -271,7 +271,7 @@ footer a:hover { color: var(--rail-ink); }
 
       <div class="run" aria-label="דוגמה לריצה של בוט">
         <div class="run-head">
-          <div class="run-title"><i aria-hidden="true"></i>Invoice_Processing.bot</div>
+          <div class="run-title"><i aria-hidden="true"></i>בוט עיבוד חשבוניות</div>
           <div class="run-tag">בוט אוטונומי · רץ עכשיו</div>
         </div>
         <ol class="steps">
@@ -279,7 +279,7 @@ footer a:hover { color: var(--rail-ink); }
           <li><time>06:00:41</time><span class="chk"><svg viewBox="0 0 12 12" fill="none" stroke="#5FBF93" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M2.5 6.2l2.3 2.3 4.7-5"/></svg></span>חילוץ ספק, סכום ומע״מ<em>38 / 38</em></li>
           <li><time>06:02:15</time><span class="chk"><svg viewBox="0 0 12 12" fill="none" stroke="#5FBF93" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M2.5 6.2l2.3 2.3 4.7-5"/></svg></span>התאמה להזמנות רכש<em>36 הותאמו</em></li>
           <li><time>06:03:52</time><span class="chk"><svg viewBox="0 0 12 12" fill="none" stroke="#5FBF93" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M2.5 6.2l2.3 2.3 4.7-5"/></svg></span>העברת 2 חריגות לכספים<em>סומנו</em></li>
-          <li><time>06:04:10</time><span class="chk"><svg viewBox="0 0 12 12" fill="none" stroke="#5FBF93" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M2.5 6.2l2.3 2.3 4.7-5"/></svg></span>רישום הפקודות ב־ERP<em>36 נרשמו</em></li>
+          <li><time>06:04:10</time><span class="chk"><svg viewBox="0 0 12 12" fill="none" stroke="#5FBF93" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M2.5 6.2l2.3 2.3 4.7-5"/></svg></span>רישום הפקודות בהנהלת החשבונות<em>36 נרשמו</em></li>
           <li class="now"><time>06:05:31</time><span class="chk"></span>שליחת סיכום יומי לצוות<em>בביצוע</em></li>
         </ol>
         <div class="run-foot">
@@ -309,15 +309,15 @@ footer a:hover { color: var(--rail-ink); }
       <div class="head">
         <div>
           <div class="eyebrow">מה זה RPA</div>
-          <h2>עובד דיגיטלי שמשתמש במערכות שלכם כמו שאדם היה עושה</h2>
+          <h2>בוט שמשתמש במערכות שלכם כמו שאדם היה עושה</h2>
         </div>
         <p>RPA, אוטומציה רובוטית של תהליכים, מאפשרת לבוטים לבצע עבודה חוזרת ומבוססת כללים על המסך: העתקת נתונים בין מערכות, מילוי טפסים, בדיקת רשומות ושליחת דוחות. בלי לשנות את המערכות הקיימות.</p>
       </div>
       <div class="traits">
-        <div class="trait"><div class="k">APPROACH</div><h3>מבוסס טכנולוגיה</h3><p>שיטה מסודרת לאוטומציה של תהליכים דיגיטליים מקצה לקצה.</p></div>
-        <div class="trait"><div class="k">RULES</div><h3>מונחה כללים</h3><p>הבוט מבצע את כללי העבודה שהגדרתם, באותה צורה בכל פעם.</p></div>
-        <div class="trait"><div class="k">INTERFACE</div><h3>עובד על המסכים שלכם</h3><p>פועל דרך הממשקים של המערכות שכבר קיימות בארגון.</p></div>
-        <div class="trait"><div class="k">PROCESS</div><h3>צעדים כמו של אדם</h3><p>מחקה את הלחיצות, ההקלדות והבדיקות שעובד היה מבצע.</p></div>
+        <div class="trait"><div class="k">גישה</div><h3>מבוסס טכנולוגיה</h3><p>שיטה מסודרת לאוטומציה של תהליכים דיגיטליים מקצה לקצה.</p></div>
+        <div class="trait"><div class="k">כללים</div><h3>מונחה כללים</h3><p>הבוט מבצע את כללי העבודה שהגדרתם, באותה צורה בכל פעם.</p></div>
+        <div class="trait"><div class="k">ממשק</div><h3>עובד על המסכים שלכם</h3><p>פועל דרך הממשקים של המערכות שכבר קיימות בארגון.</p></div>
+        <div class="trait"><div class="k">תהליך</div><h3>צעדים כמו של אדם</h3><p>מחקה את הלחיצות, ההקלדות והבדיקות שעובד היה מבצע.</p></div>
       </div>
     </div>
   </section>
@@ -345,7 +345,7 @@ footer a:hover { color: var(--rail-ink); }
         <article class="svc">
           <div class="ico"><svg viewBox="0 0 24 24"><path d="M14 6.5h3.5A2.5 2.5 0 0120 9v8.5a2.5 2.5 0 01-2.5 2.5H9a2.5 2.5 0 01-2.5-2.5V14"/><path d="M10 4H4v6M4 4l9 9"/></svg></div>
           <div><h3>אינטגרציה עם מערכות קיימות</h3><p>מחברים את הבוטים למערכות ולאפליקציות שלכם, כך שהמידע עובר ביניהן בלי עבודה ידנית.</p>
-            <ul><li>ERP ו־CRM</li><li>מייל ו־Excel</li><li>פורטלים באינטרנט</li></ul></div>
+            <ul><li>מערכות ERP ו־CRM</li><li>מייל ו־Excel</li><li>פורטלים באינטרנט</li></ul></div>
         </article>
         <article class="svc">
           <div class="ico"><svg viewBox="0 0 24 24"><path d="M12 3l7 3v5.5c0 4.3-3 7.9-7 9.5-4-1.6-7-5.2-7-9.5V6l7-3z"/><path d="M9 12l2 2 4-4"/></svg></div>
